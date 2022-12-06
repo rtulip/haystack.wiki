@@ -22,7 +22,7 @@ rustup override set nightly
 ## Run the Tests
 To make sure that `Haystack` works on you're machine, I recommend running the tests.
 ```
-cd haystack
+// from the haystack/ directory
 cargo t
 ```
 
