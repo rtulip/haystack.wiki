@@ -1,5 +1,3 @@
-# Getting Started
-
 Thanks for wanting to try out `Haystack`!
 
 Getting started is pretty easy if you're on x86-64 Linux, but a little bit harder otherwise. If you're on Windows or MacOS, the easiest way to use `Haystack` is with a virtual machine such as `virtualbox`. There's an [issue](https://github.com/rtulip/haystack/issues/120) for making `Haystack` cross-platform, but that's going to take a little while.
