@@ -13,7 +13,7 @@ Getting started is pretty easy if you're on x86-64 Linux, but a little bit harde
 
 ## Install the Project
 Clone the `Haystack` repository and set the `rust` compiler to nightly
-```
+```bash
 git clone https://www.github.com/rtulip/haystack
 cd haystack
 rustup override set nightly
@@ -21,8 +21,8 @@ rustup override set nightly
 
 ## Run the Tests
 To make sure that `Haystack` works on you're machine, I recommend running the tests.
-```
-// from the haystack/ directory
+```bash
+# from the haystack/ directory
 cargo t
 ```
 
