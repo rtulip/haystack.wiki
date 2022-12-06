@@ -1,3 +1,3 @@
-Tutorial Sidebar
+# Tutorial
 
-[Getting Started](Getting_Started)
+1. [Getting Started](Getting_Started)
