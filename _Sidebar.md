@@ -8,5 +8,5 @@
 6. [Loops and Branching](Loops-and-Branching)
 7. [User Defined Types](User-Defined-Types)
 8. [Generics](Generics)
-9. [Pointers](Pointers)
+9. [Pointers and Mutability](Pointers-and-Mutability)
 10. [Interfaces](Interfaces)
