@@ -74,6 +74,8 @@ var u64: foo
 var u64[5]: numbers
 
 fn main() {
+    // ... 
+
     12345 
     foo // pushes a *u64 onto the stack
     !
@@ -83,14 +85,61 @@ fn main() {
     numbers // pushes a *Arr<u64> onto the stack
     @ memset
 
-    0 while dup numbers::size @ < {
+    numbers @ as [nums]
+
+    0 while dup nums::size < {
         as [i]
-        i numbers @ Arr.get println
+        i nums Arr.get println
         i 1 +
     } drop
 }
 ```
 
+2. You can also make uninitialized local variables using the same syntax:
+```
+fn example() {
+    var Str: bar
+    var Str[5]: strings   
+    // ... 
+} 
+```
+
+3. Most commonly, you can take pointers to bound variables:
+```
+fn main() {
+    "FizzBuzz" as [s]
+    &s @ println
+//  ^ pushes an immutable pointer to s on the stack.
+}
+```
+
+If you want to create a mutable pointer, you must declare the variable to be mutable with the `mut` keyword.
+```
+fn main() {
+    // ...
+    "FizzBuzz" as [mut msg]
+    msg println // prints `FizzBuzz`
+    "Hello World" *msg !
+    msg println // prints `Hello World`
+}
+```
+
+## Pointers in Signatures
+Functions can use both mutable and immutable pointers in their signatures with the `*T` and `&T` syntax respectively. For example:
+```
+fn takes_mutable_ptr(*u64) { ... }
+fn takes_immutable_ptr(&u64) { ... }
+```
+
+Additionally, you can declare named inputs to be mutable in exactly the same way
+```
+fn will_mutate_the_input(u64: mut value) { ... }
+```
+
+## Next Steps
+And that's pointers. The `!` operator is the only way to mutate state, and thus many common data structures, such as Vectors, will use pointers to mutate the state in place.
+
+In the next chapter, we'll look at defining shared behaviour with [Interfaces](Interfaces)
 
 
 
