@@ -45,3 +45,18 @@ Because a function 'returns' a value by leaving it on the stack at the end of th
 fn push_nums() -> [u64 u64 u64] { 1 2 3 }
 ```
 
+## Type Checking
+It hasn't been mentioned too much up until now, but the `Haystack` compiler will help you out, make sure that each function is called with the correct inputs, and returns the correct outputs. 
+
+```
+fn push_nums_bad() -> [u64 u64 u64] { 1 true 3 }
+
+// Outputs:
+[examples/function.hay:15:4] Error: Type Error: Function `push_nums_bad` doesn't produce the correct outputs
+    [Note]: Expected final stack: [u64, u64, u64]
+    [Note]: Function produced:    [u64, bool, u64]
+```
+
+## Next Steps
+Now that we can create functions, let's start making some data structures, and see how `Haystack` supports [User Defined Types](User-Defined-Types)
+
