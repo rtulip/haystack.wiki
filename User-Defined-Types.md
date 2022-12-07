@@ -67,10 +67,65 @@ Now that we have those functions, we can re-write the `main` function to use the
 ```
 fn main() {
     1 2 cast(Pair) as [pair]
-    pair Pair.first println
-    pair Pair.second println
+    "first:  " print pair Pair.first println
+    "second: " print pair Pair.second println
     pair Pair.split
     "second: " print println
     "first:  " print println
 }
 ```
+Which now compiles and outputs:
+```
+first:  1
+second: 2
+second: 2
+first:  1
+```
+
+## Enumerations
+`Haystack` has _very_ basic support for `enum`s. You can create an `enum` like so:
+```
+enum Colour {
+    Red
+    Green
+    Blue
+}
+```
+
+You can then create an instance of an `enum` with the `::` syntax again. The only operation you can do is compare them with either `==` or `!=`.
+```
+fn main() { 
+    // ...
+    "Red and green the same colour: " print
+    Colour::Red Colour::Green == println
+}
+```
+
+## Unions
+`Union`s allow for different pieces of data to be stored in the same type. The total size of the `union` is the size of the largest type within the union. For example:
+
+```
+union StrOrU64 {
+    u64: number
+    Str: string
+}
+```
+
+Unlike with `struct`s, each member of the `union` is _public_ by default, and you cannot have an `impl` block. Similar to `struct`s you can construct and access a union in the same ways.
+```
+fn main() {
+    // ...
+    "Hello World" cast(StrOrU64) as [str_union]
+    12345         cast(StrOrU64) as [num_union]
+    str_union::string println // prints "Hello World"
+    str_union::number println // prints 11   - this is undefined behaviour
+    num_union::string println // prints `\n` - This is undefined behaviour
+    num_union::number println // prints 12345
+```
+
+`Union`s are best used in combination with `enum`s to track which state the union was defined in.
+
+## Next steps
+That's all the ways you have to define your own types! Next we'll look at defining shared behaviour using [Generics](Generics)
+
+
