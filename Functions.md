@@ -58,5 +58,5 @@ fn push_nums_bad() -> [u64 u64 u64] { 1 true 3 }
 ```
 
 ## Next Steps
-Now that we can create functions, let's start making some data structures, and see how `Haystack` supports [User Defined Types](User-Defined-Types)
+Now that we can create functions, let's write a Fibonacci sequence generator which will introduce [Loops and Branching](Loops-and-Branching)
 
