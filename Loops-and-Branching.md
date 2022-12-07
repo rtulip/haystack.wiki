@@ -71,6 +71,7 @@ fn main() {
     4 fib println // prints 5
     5 fib println // prints 8
 }
+```
 
 Ok, that looks like what we expected, but printing out the numbers this way is tedious and repetitive. Let's write a loop to print the first 20 Fibonacci numbers.
 
