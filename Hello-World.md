@@ -61,7 +61,7 @@ And with that, you've run your first `Haystack` program. This example (and all o
 
 ## Next Steps
 Next, we'll look at what being a 'stack-based' language means and how the stack works.
-[Using the Stack](Using_the_Stack)
+[Using the Stack](Using-the-Stack)
 
 
 
