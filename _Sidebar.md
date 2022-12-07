@@ -5,7 +5,7 @@
 3. [Using the Stack](Using-the-Stack)
 4. [Variables](Variables)
 5. [Functions](Functions)
-6. [Loops and Branching(Loops-and-Branching)
+6. [Loops and Branching](Loops-and-Branching)
 7. [User Defined Types](User-Defined-Types)
 8. [Generics](Generics)
 9. [Pointers](Pointers)
