@@ -11,20 +11,12 @@ fn main() {
 
 The `fn` keyword, which marks the start of the function. The `main` function doesn't take any inputs (noted by the empty `()`). The body of the function is contained within `{` and `}`. The body is empty for now so let's fix that.
 
-## The Standard Library
-The `Haystack` standard library defines many useful functions, such as what we'll be using for printing. Files can be including with the `include` keyword like so:
-```
-include "std.hay"
-fn main() {
-
-}
-```
-
+### The Standard Library
+The `Haystack` standard library defines many useful functions and data types. The most common of which are included by default.
 
 ## Strings
 Like in many other languages, string literals are contained within quotations.
 ```
-include "std.hay"
 fn main() {
     "Hello World!"
 }
@@ -38,7 +30,6 @@ Function calls look a bit different in `Haystack`. Arguments are 'passed' using 
 ## Hello World
 Adding the `println` call, we can compile and run the program to see the results:
 ```
-include "std.hay"
 fn main() {
     "Hello World!" println
 }
