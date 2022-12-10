@@ -71,16 +71,19 @@ fn main() {
 How'd you do? Let's work through this piece by piece.
 ```
 // remember, you work from left to right
-1       // 1
-1 2     // 2
-3       // +
-3 3     // 3
-3 3 4   // 4
-3 3 4 5 // 5
-3 3 9   // +
-3 27    // *
-30      // +
-println
+|  Stack  | Operation |
++---------+-----------+
+| 1       |   push 1  |
+| 1 2     |   push 2  |
+| 3       |    `+`    |
+| 3 3     |   push 3  |
+| 3 3 4   |   push 4  |
+| 3 3 4 5 |   push 5  |
+| 3 3 9   |    `+`    |
+| 3 27    |    `*`    |
+| 30      |    `+`    |
+|         |  println  |
++---------+-----------+
 ```
 
 </details>
