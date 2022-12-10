@@ -62,7 +62,6 @@ fn fib(u64: n) -> [u64] {
 ## Test it Out
 Now that we have written the `fib` function, let's see it in action
 ```
-include "std.hay"
 fn main() {
     0 fib println // prints 1
     1 fib println // prints 1
