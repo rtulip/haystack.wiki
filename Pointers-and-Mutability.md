@@ -69,7 +69,6 @@ We've seen that string literals will push an `&char` to the stack as part of the
 ### Global Variables
 `Haystack` allows you to create a zero-initialized global variable with the following syntax:
 ```
-include "std.hay"
 var u64: foo
 var u64[5]: numbers
 
