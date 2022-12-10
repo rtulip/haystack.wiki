@@ -28,4 +28,4 @@ If any of the tests fail on you're machine, I apologize in advance. Please submi
 
 ## Next Step
 Once the tests are all passing, get ready to start writing your first `Haystack` program!
-Next up writing a [Hello World](Hello_World) program.
+Next up writing a [Hello World](Hello-World) program.
