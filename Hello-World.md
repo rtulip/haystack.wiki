@@ -11,9 +11,6 @@ fn main() {
 
 The `fn` keyword, which marks the start of the function. The `main` function doesn't take any inputs (noted by the empty `()`). The body of the function is contained within `{` and `}`. The body is empty for now so let's fix that.
 
-### The Standard Library
-The `Haystack` standard library defines many useful functions and data types. The most common of which are included by default.
-
 ## Strings
 Like in many other languages, string literals are contained within quotations.
 ```
@@ -24,8 +21,11 @@ fn main() {
 
 We'll talk more about the stack in the next chapter, but for now, note that we don't need to assign the string to a variable. The next thing we need to do is print the string.
 
-## The `println` function
-Function calls look a bit different in `Haystack`. Arguments are 'passed' using the stack, so you don't need to explicitly pass arguments like in other languages. Instead, you can just write the function name and it will get called. The `println` function expects a string literal (or anything that can be printed really, but we'll cover that later) to be on top of the stack. 
+## Function calls
+Function calls look a bit different in `Haystack`. Arguments are 'passed' using the stack, so you don't need to explicitly pass arguments like in other languages. Instead, you can just write the function name and it will get called. 
+
+### The Standard Library
+The `Haystack` standard library defines many useful functions and data types. The most common of which are included by default. The `print` and `println` functions are defined in the standard library, and will print to top element of the stack (in this case a string). `println` adds a newline automatically.  
 
 ## Hello World
 Adding the `println` call, we can compile and run the program to see the results:
@@ -53,10 +53,3 @@ And with that, you've run your first `Haystack` program. This example (and all o
 ## Next Steps
 Next, we'll look at what being a 'stack-based' language means and how the stack works.
 [Using the Stack](Using-the-Stack)
-
-
-
-
-
-
-
