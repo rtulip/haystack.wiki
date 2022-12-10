@@ -6,7 +6,7 @@ In the tutorial, we've used the `print` and `println` functions many times, but 
 This is what `Interfaces` are for. They allow you to describe common behaviour, and then implement that behaviour for different types.
 
 ## The `Print` Interface.
-This is what the `Print` interface looks like in `src/libs/print.hay`
+This is what the `Print` interface looks like in `std/fmt/print.hay`
 ```
 interface Print<T> {
     fn print(T)
