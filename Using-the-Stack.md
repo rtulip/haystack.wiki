@@ -7,7 +7,6 @@ A stack is a last in first out data structure, which is used by all assembly lan
 We can print a number in haystack in much the same way as in the `hello.hay` example from the previous chapter. Follow along in a file called `numbers.hay`
 
 ```
-include "std.hay"
 fn main() {
     1 println
 }
@@ -15,7 +14,6 @@ fn main() {
 
 Instead of printing the number right away, lets push a few numbers onto the stack, then print them out
 ```
-include "std.hay"
 fn main() {
     1 2 3 4 5
     println
@@ -47,7 +45,6 @@ Was this what you expected? The numbers were printed in reverse order, because t
 ## Operators
 To show more about how the stack works, lets look at some basic math operators. For example, the `+` operator, takes two numbers from on top of the stack, and pushes the result back onto the stack. For example:
 ```
-include "std.hay"
 fn main() {
     1 2 + println // prints `3`
 }
@@ -57,7 +54,6 @@ This notation is called [reverse polish notation](https://en.wikipedia.org/wiki/
 
 Try and figure out what the result of this more complex operation will be. _Note_: the `*` is the multiplication operator. It works in much the same way as the `+` operator.
 ```
-include "std.hay"
 fn main() {
     1 2 + 3 4 5 + * + println 
 }
@@ -75,11 +71,15 @@ fn main() {
 How'd you do? Let's work through this piece by piece.
 ```
 // remember, you work from left to right
-1 2 + 3 4 5 + * + 
-3 3 4 5 + * +
-3 3 9 * +
-3 27 +
-30
+1       // 1
+1 2     // 2
+3       // +
+3 3     // 3
+3 3 4   // 4
+3 3 4 5 // 5
+3 3 9   // +
+3 27    // *
+30      // +
 println
 ```
 
