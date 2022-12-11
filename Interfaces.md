@@ -95,8 +95,10 @@ requires: [Print<T>] {
 This little piece of code says that for __every__ type which implements `Print`, we automatically get an implementation of print for an immutable pointer to that type.
 
 ## Next Steps
-That's all I Have in the tutorial so far. If you want to help build `Haystack` please have a look some [Good First Issues](https://github.com/rtulip/haystack/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) and see if there's anything you'd like to do.
+That's all I Have in the tutorial so far. There's a little bit more documentation for some [Advanced Features](Advanced-Features) which you can see for including files and pre-declaring types, if you need some more niche features. 
 
-Otherwise, play around with the language and report and [issues](https://github.com/rtulip/haystack/issues) that you do find, so the language can improve.
+If you want to help build `Haystack` please have a look some [Good First Issues](https://github.com/rtulip/haystack/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) and see if there's anything you'd like to do. 
 
-Thanks for making it through the Tutorial!
+Otherwise, I encourage you to play around with the language and report any [issues](https://github.com/rtulip/haystack/issues) that you do find, so the language can improve.
+
+Thanks for making it through the Tutorial! Happy Coding!
