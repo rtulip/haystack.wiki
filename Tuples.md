@@ -37,7 +37,7 @@ fn main() {
         1 2 +
     ] println
 }
-// Outpus:
+// Outputs:
 This is inside a tuple!
 [3]
 ```
