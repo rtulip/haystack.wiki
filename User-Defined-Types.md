@@ -126,6 +126,6 @@ fn main() {
 `Union`s are best used in combination with `enum`s to track which state the union was defined in.
 
 ## Next steps
-That's all the ways you have to define your own types! Next we'll look at defining shared behaviour using [Generics](Generics)
+That's all the ways you have to define your own types! Sometimes you don't want to have to create a structure to group data together. Next we'll look at creating [Tuples](Tuples)
 
 
