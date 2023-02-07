@@ -121,6 +121,7 @@ fn main() {
     str_union::number println // prints 11   - this is undefined behaviour
     num_union::string println // prints `\n` - This is undefined behaviour
     num_union::number println // prints 12345
+}
 ```
 
 `Union`s are best used in combination with `enum`s to track which state the union was defined in.
