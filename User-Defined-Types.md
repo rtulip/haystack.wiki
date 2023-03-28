@@ -12,7 +12,7 @@ struct Pair {
 Just like in function signatures, the type comes before the identifier. Unlike in function signatures, the identifiers are _mandatory_.
 
 ### Creating and Using Structs
-The `cast` keyword allows you to group data on top of the stack into a struct (or union)
+The `cast` keyword allows you to group data on top of the stack into a struct
 ```
 fn main() {
     1 2 cast(Pair) as [pair]
