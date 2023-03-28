@@ -111,7 +111,7 @@ fn Point.move_x({u64: x u64: y}: point u64: delta) -> [u64 u64] {
 }
 
 fn main() {
-    [3 5] 7 Point.move_x // Note: we don't need to do any cast to `Point.move_x`
+    [3 5] 7 Point.move_x // Note: we don't need to do any cast for `Point.move_x`
     println // prints [10 5]
 }
 ``` 
