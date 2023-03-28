@@ -101,30 +101,20 @@ fn main() {
 }
 ```
 
-## Unions
-`Union`s allow for different pieces of data to be stored in the same type. The total size of the `union` is the size of the largest type within the union. For example:
-
+## Enum Structs
+Sometimes you want to define a structure that can be in one of multiple states. We can _combine_ `enums` and `structs` to do just this:
 ```
-union StrOrU64 {
-    u64: number
-    Str: string
+// This example blatantly stolen from rust by example.
+enum struct WebEvent {
+    []               : PageLoad,   // Enum like with a empty tuple as data 
+    []               : PageUnload, // 
+    char             : KeyPress,   // Just a `char` type 
+    String           : Paste,      // 
+    { u64: x u64: y }: Click       // Named Tuple, We'll see more about this later.
 }
 ```
 
-Unlike with `struct`s, each member of the `union` is _public_ by default, and you cannot have an `impl` block. Similar to `struct`s you can construct and access a union in the same ways.
-```
-fn main() {
-    // ...
-    "Hello World" cast(StrOrU64) as [str_union]
-    12345         cast(StrOrU64) as [num_union]
-    str_union::string println // prints "Hello World"
-    str_union::number println // prints 11   - this is undefined behaviour
-    num_union::string println // prints `\n` - This is undefined behaviour
-    num_union::number println // prints 12345
-}
-```
-
-`Union`s are best used in combination with `enum`s to track which state the union was defined in.
+Enum-structs are very powerful, but require a bit more explanation, which we'll do later. 
 
 ## Next steps
 That's all the ways you have to define your own types! Sometimes you don't want to have to create a structure to group data together. Next we'll look at creating [Tuples](Tuples)
