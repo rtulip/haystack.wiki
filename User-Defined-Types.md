@@ -53,8 +53,8 @@ struct Pair {
 impl:
 
     // Can access the private members of `Pair` in functions defined here.
-    fn Pair.first(Pair: p)  -> [u64]     { p::first }
-    fn Pair.second(Pair: p) -> [u64]     { p::second }
+    fn Pair.first(Pair: p)  -> [u64] p::first
+    fn Pair.second(Pair: p) -> [u64] p::second
     fn Pair.split(Pair: p)  -> [u64 u64] {
         p::first
         p::second
