@@ -12,7 +12,7 @@ fn main() {
 }
 ```
 
-Instead of printing the number right away, lets push a few numbers onto the stack, then print them out
+Instead of printing the number right away, lets push a few numbers onto the stack and then print them out
 ```rust
 fn main() {
     1 2 3 4 5
