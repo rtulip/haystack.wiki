@@ -28,7 +28,7 @@ Function calls look a bit different in `Haystack`. Arguments are 'passed' using 
 The `Haystack` standard library defines many useful functions and data types. The most common of which are included by default. The `print` and `println` functions are defined in the standard library, and will print to top element of the stack (in this case a string). `println` adds a newline automatically.  
 
 ## Hello World
-Adding the `println` call, we can compile and run the program to see the results:
+After, adding the `println` call, we can compile and run the program to see the results:
 ```rust
 fn main() {
     "Hello World!" println
@@ -36,7 +36,10 @@ fn main() {
 ```
 
 To compile the program run the following command from the `haystack/` directory: 
-```
+```bash 
+# `cargo r --release` runs the compiler
+# `-- hello.hay` tells the compiler the path of the file to compile.
+# `-r` tells the compile to run the program after compiling.
 cargo r --release -- hello.hay -r
 ```
 
