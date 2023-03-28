@@ -57,6 +57,7 @@ fn main() {
     1 2 + 3 4 5 + * + println 
 }
 ```
+Again, take a second to try and figure this out by yourself before just running the program and seeing the output.
 
 <details>
 <summary>See the Output</summary>
