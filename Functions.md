@@ -40,6 +40,7 @@ fn my_add3(u64 u64) -> [u64] { + }
 
 ## One Character
 __NOTE__: This is an experimental feature, which may change in the future!
+
 _Technically_ Haystack considers a function body to be a single _expression_, where an _expression_ is just a single _unit_ of code. For example, literals, operators, and function calls are all single _expressions_. A _block_ is also considered a single expression, which may have many sub-expressions. There are other _complex_ expressions which, like blocks, can also have sub-expressions, such as `if-else` expressions, and loops (you'll see this later).
 
 Given the body of `my_add3` is just a block with a single expression (the `+` operator), the block itself isn't actually necessary. So we can reduce entire function body into a single character:
