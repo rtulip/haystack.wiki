@@ -91,4 +91,4 @@ How'd you do? Let's work through this piece by piece.
 ## Next Steps
 If needed, take some time to make sure you understand this chapter and why each example program behaves the way it does. The stack is a core language feature which will be used everywhere in the language. Play around with the example program and the concepts introduced in this chapter as needed until you feel comfortable with these semantics.
 
-You may have noticed that these examples started to feel like puzzles, which may be fun to solve once, but isn't fun to have to read or write all the time. Once a project gets bigger, the mental burden of tracking what's on the stack gets harder and harder. In the next chapter, we'll look at creating [Variables](Variables).
+You may have noticed that these examples started to feel like puzzles, which may be fun to solve once, but isn't fun to have to read or write all the time. Once a project gets bigger, the mental burden of tracking what's on the stack gets harder and harder. In the next chapter, we'll look at creating [Variables](Variables) to reduce that mental burden.
