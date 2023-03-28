@@ -11,16 +11,16 @@ fn my_add(u64: left u64: right) -> [u64] {
 
 Ok, that's a lot of syntax; let's break it down. 
 
-We've seen this before when defining the main function: `fn my_add`. 
+You've seen the function declaration before when defining the `main` function: `fn my_add`. 
 
-Next we define the inputs: `(u64: left u64: right)`. `u64: left` says that the first input should be a `u64` and it will be assigned as a variable to the identifier `left`. The same is true for `u64: right`, only with a different identifier. __Note:__ inputs are separated by __white space__ and __NOT__ with commas. 
+Next we define the inputs: `(u64: left u64: right)`. `u64: left` says that the first input should be a `u64` and it will be assigned as a variable to the identifier `left`. The same is true for `u64: right`, only with a different identifier. __Note:__ inputs are separated by __white space__ and __NOT__ with commas.
 
 Then we define the output(s): `-> [u64]`. The arrow (`->`) notes that the function returns something. The return type(s) are listed between the square brackets. In this case a single `u64`. As we'll see a later, you can easily return _multiple_ things from a function in `Haystack`.
 
 Then we have the body, just like we've seen in the `main` functions from previous chapters.
 
 ## Syntactic Sugar
-As an educational example, lets simplify `my_add` as much as `Haystack` will allow. The first thing to note is that assigning variable names to function arguments is actually optional syntactic sugar. These two snippets are actually equivalent and both compile:
+As an educational example, lets simplify `my_add` as much as `Haystack` will allow. The first thing to note is that assigning variable names to function arguments is _optional_ syntactic sugar. These two snippets are actually equivalent and both compile:
 ```rust
 fn my_add(u64: left u64: right) -> [u64] {
     left right +
@@ -40,14 +40,14 @@ fn my_add3(u64 u64) -> [u64] { + }
 
 ## One Character
 __NOTE__: This is an experimental feature, which may change in the future!
-_Technically_ Haystack considered a function body to be a single _expression_, where an _expression_ is just a single _unit_ of code. For example, literals, operators, and function calls are all single _expressions_. A _block_ is also considered a single expression, which may have many sub-expressions. There are other _complex_ expressions which, like blocks, can also have sub-expressions, such as `if-else` expressions, and loops (you'll see this later).
+_Technically_ Haystack considers a function body to be a single _expression_, where an _expression_ is just a single _unit_ of code. For example, literals, operators, and function calls are all single _expressions_. A _block_ is also considered a single expression, which may have many sub-expressions. There are other _complex_ expressions which, like blocks, can also have sub-expressions, such as `if-else` expressions, and loops (you'll see this later).
 
-Given the body of `my_add3` is just a block with a single expression (the `+` operator), the block itself isn't actually necessary. So we can turn this entire function into a single character:
+Given the body of `my_add3` is just a block with a single expression (the `+` operator), the block itself isn't actually necessary. So we can reduce entire function body into a single character:
 ```rust
 fn my_add4(u64 u64) -> [u64] +
 ``` 
 
-Again, this is an experimental feature, so don't worry about it too much.
+Again, this is an experimental feature, so don't worry about it too much. You can always wrap your function in a block to make it easier.
 
 ## Multiple Return Values
 Because a function 'returns' a value by leaving it on the stack at the end of the function, there's nothing stopping you from returning multiple things at a time.
