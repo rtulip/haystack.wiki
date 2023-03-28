@@ -22,10 +22,11 @@ fn main() {
 
 ## Scoping
 
-Identifiers remain available for as long as they are in scope. You can optionally, choose to start a new block with the `as` expression:
+Identifiers remain available for as long as they are in scope. You can create new scopes with a `{` `}` pair.
 ```
 fn main() {
-    1 2 as [one two] { 
+    {
+        1 2 as [one two]  
         one println
         two println
         two println
