@@ -3,7 +3,7 @@ In this section of the tutorial, we'll write a hello world program in `Haystack`
 ## Entry Point
 Haystack expects to find a `main` function as an entry point, so let's get started there. Create a file called `hello.hay` in the `haystack` directory.
 
-```
+```rust
 fn main() {
 
 }
@@ -13,7 +13,7 @@ The `fn` keyword, which marks the start of the function. The `main` function doe
 
 ## Strings
 Like in many other languages, string literals are contained within quotations.
-```
+```rust
 fn main() {
     "Hello World!"
 }
@@ -29,7 +29,7 @@ The `Haystack` standard library defines many useful functions and data types. Th
 
 ## Hello World
 Adding the `println` call, we can compile and run the program to see the results:
-```
+```rust
 fn main() {
     "Hello World!" println
 }
