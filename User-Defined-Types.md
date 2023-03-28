@@ -85,7 +85,7 @@ first:  1
 
 ## Enumerations
 `Haystack` has _very_ basic support for `enum`s. You can create an `enum` like so:
-```
+```rust
 enum Colour {
     Red
     Green
@@ -104,7 +104,7 @@ fn main() {
 
 ## Enum Structs
 Sometimes you want to define a structure that can be in one of multiple states. We can _combine_ `enums` and `structs` to do just this:
-```
+```rust
 // This example blatantly stolen from rust by example.
 enum struct WebEvent {
     []               : PageLoad,   // Enum like with a empty tuple as data 
