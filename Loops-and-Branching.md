@@ -158,7 +158,7 @@ fn main() {
     while true {
         1
     }
-}
+}User Defined Types
 ```
 
 Output:
@@ -169,6 +169,6 @@ Output:
 ``` 
 
 ## Next Steps
-Next, lets look at creating some data types of our own with [User Defined Types](User-Defined-Types)
+Next, lets look at creating some data types of our own with [Structs and Enums](Structs-and-Enums)
 
 
