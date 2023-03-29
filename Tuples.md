@@ -21,7 +21,8 @@ When you create a tuple using the `[...]` syntax, a new sub-stack will be create
 Let's look at some examples:
 
 1. Items on the stack before the Tuple expression.
-Because a sub-stack is created this example will not compile, since a `u64` that is on the stack is unknown to the tuple expression.
+
+Elements on the stack before the starting `[` of a Tuple expression __cannot__ be accessed. Because a sub-stack is created this example will not compile, since a `u64` that is on the stack is unknown to the Tuple expression.
 ```rust
 fn main() {
     1 [drop]
@@ -29,6 +30,7 @@ fn main() {
 ```
 
 2. Operations on the tuple expression sub-stack
+
 All expressions are valid within a tuple expression. So you can call functions, have loops, etc.
 ```rust
 fn main() {
@@ -43,6 +45,7 @@ This is inside a tuple!
 ```
 
 3. The Empty Tuple:
+
 You can create an empty tuple like this:
 ```rust
 fn main() {
@@ -55,7 +58,8 @@ fn main() {
 
 Empty tuples have zero size.
 
-4. Defining Tuple Types:
+4. Tuples as types Types:
+
 You can define tuple types using `[...]` syntax, where `...` is replaced with the types the tuple will contain.
 
 For example:
