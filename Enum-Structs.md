@@ -81,4 +81,12 @@ fn Message.handle(Message) {
         // `else` not needed, since all 4 cases are handled.
     }
 }
+
+fn main() {
+    []               cast(Message::Quit)  Message.handle // prints `Quit`
+    "Hello World"    cast(Message::Write) Message.handle // prints `Write(Hello World)`
+    [0xFFu8 0u8 0u8] cast(Message::RGB)   Message.handle // prints `(R: 255, G: 0, B: 0)
+    [5 10]           cast(Message::Move)  Message.handle // prints `Move x: 5
+                                                         //         Move y: 10`
+}
 ```
