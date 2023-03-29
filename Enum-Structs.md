@@ -66,6 +66,7 @@ fn Message.handle(Message) {
             "Move x: " print move::x println
             "Move y: " print move::y prinltn
         }
+        // Tuple destructuring still works here.
         Message::RGB as [[r g b]] {
              "(R: " print r print
             ", G: " print g print
@@ -75,18 +76,22 @@ fn Message.handle(Message) {
         Message::Write as [str] {
             "Write(" print str print ")" println
         }
-        Message::Quit { 
-            "Quit" println
+        // You can even bind the empty tuple if you really want to...
+        Message::Quit as [empty] { 
+            "Quit: " print empty println
         }
         // `else` not needed, since all 4 cases are handled.
     }
 }
 
 fn main() {
-    []               cast(Message::Quit)  Message.handle // prints `Quit`
+    []               cast(Message::Quit)  Message.handle // prints `Quit: []`
     "Hello World"    cast(Message::Write) Message.handle // prints `Write(Hello World)`
     [0xFFu8 0u8 0u8] cast(Message::RGB)   Message.handle // prints `(R: 255, G: 0, B: 0)
     [5 10]           cast(Message::Move)  Message.handle // prints `Move x: 5
                                                          //         Move y: 10`
 }
 ```
+
+## Match as a Single Expression.
+As an aside, 
