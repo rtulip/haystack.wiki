@@ -116,3 +116,6 @@ fn Message.handle(Message) match {
     }
 }
 ```
+
+## Next Steps
+Now that we've seen `enum struct`s, let's have a look at [Generics](Generics)
