@@ -85,7 +85,7 @@ fn Message.handle(Message) {
 }
 
 fn main() {
-    []               cast(Message::Quit)  Message.handle // prints `Quit: []`
+                          Message::Quit   Message.handle // prints `Quit: []`
     "Hello World"    cast(Message::Write) Message.handle // prints `Write(Hello World)`
     [0xFFu8 0u8 0u8] cast(Message::RGB)   Message.handle // prints `(R: 255, G: 0, B: 0)
     [5 10]           cast(Message::Move)  Message.handle // prints `Move x: 5
@@ -94,4 +94,25 @@ fn main() {
 ```
 
 ## Match as a Single Expression.
-As an aside, 
+As an aside, `match` expressions are also a single expression, so we can reduce some "rightward drift" in the `Message.handle` function, by using the "single expression body" feature of functions:
+
+```rust
+fn Message.handle(Message) match {
+    Message::Move as [move] {
+        "Move x: " print move::x println
+        "Move y: " print move::y prinltn
+    }
+    Message::RGB as [[r g b]] {
+         "(R: " print r print
+        ", G: " print g print
+        ", B: " print b print
+        ")"     println
+    }
+    Message::Write as [str] {
+        "Write(" print str print ")" println
+    }
+    Message::Quit as [empty] { 
+        "Quit: " print empty println
+    }
+}
+```
