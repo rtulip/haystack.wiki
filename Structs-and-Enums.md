@@ -4,12 +4,12 @@ Similar to `c`, `Haystack` is not an object oriented language, but it lets you g
 You can define a structure at the top level of a program, like so:
 ```rust
 struct Pair {
-    u64: first
-    u64: second
+    pub u64: first
+    pub u64: second
 }
 ```
 
-Just like in function signatures, the type comes before the identifier. Unlike in function signatures, the identifiers are _mandatory_.
+Just like in function signatures, the type comes before the identifier. Unlike in function signatures, the identifiers are _mandatory_. Optionally, members can be marked as public with the `pub` keyword.
 
 ### Creating and Using Structs
 The `cast` keyword allows you to group data on top of the stack into a struct
@@ -28,21 +28,6 @@ fn main() {
 }
 ```
 
-Though, struct members are _private_ by default, so the code as written will not actually compile yet.
-```
-[examples/user_defined_types.hay:9:5] Error: Type Error: Cannot access struct `Pair` member `first` as it is declared as private.
-    [examples/user_defined_types.hay:2:8]: struct `Pair` declared here
-```
-
-We can make the members public by adding the `pub` keyword before the types:
-```rust
-// Note: this isn't actually done inside `examples/user_defined_types.hay`
-struct Pair {
-    pub u64: first
-    pub u64: second
-}
-```
-
 ### Accessing Private Members
 In order to access a Struct's private members, it has to be done inside an `impl` block within the `struct` definition. Let's keep our `Pair` struct the way it was (with private members), and write functions to de-structure the `Pair` into the `first`, `second` or both.
 
@@ -53,6 +38,7 @@ struct Pair {
 impl:
 
     // Can access the private members of `Pair` in functions defined here.
+    fn Pair.new(u64 u64)    -> [Pair] cast(Pair)
     fn Pair.first(Pair: p)  -> [u64] p::first
     fn Pair.second(Pair: p) -> [u64] p::second
     fn Pair.split(Pair: p)  -> [u64 u64] {
@@ -67,7 +53,7 @@ __Note:__ There's nothing special about the `Pair.XXX` format here. This format 
 Now that we have those functions, we can re-write the `main` function to use them:
 ```rust
 fn main() {
-    1 2 cast(Pair) as [pair]
+    1 2 Pair.new as [pair]
     "first:  " print pair Pair.first println
     "second: " print pair Pair.second println
     pair Pair.split
@@ -81,6 +67,11 @@ first:  1
 second: 2
 second: 2
 first:  1
+```
+
+Note, you cannot use the `cast` expression for a structure if _any_ members are private oustide of an `impl` section. This is why we had to use the `Pair.new` function in the previous snippet. If you don't you'll get the following error:
+```
+[examples/user_defined_types.hay:20:9] Error: Cannot cast to type `Pair` because it has private members.
 ```
 
 ## Enumerations
