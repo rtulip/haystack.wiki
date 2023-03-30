@@ -21,7 +21,7 @@ fn main() {
 
 ## Limitations
 Currently, the `Haystack` type checker isn't smart enough to type check generic functions __until__ they are monomorphised. So a type checking error like this, wouldn't be caught until the function is called.
-```
+```rust
 fn foo<T>(T: bar) -> [u64] { true }
 ```
 
@@ -98,7 +98,7 @@ Notice that when we create an `Option::None`, that we need to specify a type for
 fn main() {
     12345 Option.Some  // No type hints here
     Option.None::<u64> // Type hint
-    //         ~~~~~~~ This is the "turbofish" syntax  
+    //         ~~~~~~~ This is the "turbofish" syntax 
 }
 ```
 
