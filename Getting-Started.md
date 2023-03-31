@@ -21,6 +21,7 @@ rustup override set nightly
 To make sure that `Haystack` works on you're machine, I recommend running the tests.
 ```bash
 # from the haystack/ directory
+cargo build --release
 cargo test --release
 ```
 
