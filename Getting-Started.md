@@ -15,13 +15,13 @@ Clone the `Haystack` repository and set the `rust` compiler to nightly
 git clone https://www.github.com/rtulip/haystack
 cd haystack
 rustup override set nightly
+cargo build --release
 ```
 
 ## Run the Tests
 To make sure that `Haystack` works on you're machine, I recommend running the tests.
 ```bash
 # from the haystack/ directory
-cargo build --release
 cargo test --release
 ```
 
