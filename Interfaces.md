@@ -7,7 +7,7 @@ This is what `Interfaces` are for. They allow you to describe common behaviour, 
 
 ## The `Print` Interface.
 This is what the `Print` interface looks like in `std/fmt/print.hay`
-```
+```rust
 interface Print<T> {
     fn print(T)
     fn println(T) { print "\n" print }
@@ -18,7 +18,7 @@ Interfaces are _always_ generic over at least one type, and then provide a list 
 
 ## Implementing Interfaces
 You can implement an interface for a given type like this:
-```
+```rust
 impl Print<Str> {
     fn print(Str) { ... }
 }
@@ -27,7 +27,7 @@ Here we use the `impl` keyword again followed by the Interface name with the `St
 
 ## Associated Types
 Interfaces are extremely powerful once you realize what you can do with them. Let's say we want to write a generalized `add` function, which takes any two types which can be added, and produces some output. We can write such an interface like this:
-```
+```rust
 interface Add<A B> {
     _: Output
     fn add(A B) -> [Output]
@@ -37,7 +37,7 @@ interface Add<A B> {
 Because the output from our `add` function, could be type `A`,`B`, or something else entirely, an _Associated Type_ is used to describe the output type. Just like the `add` function, the `Output` type will need to be defined in the implementation. The `_:` syntax denotes an interfaces associated type(s)
 
 Let's implement the `Add` interface for a few types
-```
+```rust
 impl Add<u64 u64> {
     u64: Output
     fn add(u64 u64) -> [u64] { + }
@@ -54,7 +54,7 @@ impl Add<u64 u8> {
 ```
 
 Then lets add some things together!
-```
+```rust
 fn main() {
     1   2   add prinln
     1u8 2   add println
@@ -64,13 +64,13 @@ fn main() {
 
 ## Requirements
 You can use interfaces to define requirements. For example:
-```
+```rust
 fn will_print<T>(T)
 requires: [Print<T>] { ... }
 ```
 
 In this case, it will only accept a type `T` as input, if `Print<T>` is implemented for the monomorphized type `T`.
-```
+```rust
 struct Foo { u64: bar}
 fn main() {
    12345 will_print       // this is ok
@@ -79,14 +79,14 @@ fn main() {
 ```
 
 Similarly, you can put requirements on generic structs:
-```
+```rust
 struct Bar<T> 
 requires: [Add<T T>] { ... }
 ```
 
 ## Blanket implementations
 Possibly the most powerful thing you can do with interfaces is implement an interface for all types which meet some constraints. For example, rather than having to implement both `Print<T>` and `Print<&T>` for all types, we can do the following:
-```
+```rust
 impl<T> Print<&T>
 requires: [Print<T>] {
     fn print(&T) { @ print }
