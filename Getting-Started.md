@@ -9,7 +9,7 @@ Getting started is pretty easy if you're on x86-64 Linux, but a little bit harde
  * `nasm`: Version `2.13.02` or greater are guaranteed to work. You should be able to install it with `apt`.
  * `ld`: This should be installed with `GNU` on your Linux distribution.
 
-## Install the Project
+## Install and Build the Project
 Clone the `Haystack` repository and set the `rust` compiler to nightly
 ```bash
 git clone https://www.github.com/rtulip/haystack
