@@ -98,11 +98,19 @@ fn main() {
 }
 ```
 
-Now comes the body, this is where we'll call the `fib` function, print the result, and increment the counter. Much like the `if` expression, the start of the body will consume a `bool` from the top of the stack, and continue into the block if it's true, and jump to the end of the block if it's false. 
+The end of the condition is marked with the `do` keyword. This will consume a `bool` from the top of the stack and jump to the end of the `while` loop body, much like the `if` expression.
 
 ```rust
 fn main() {
-    0 while dup 20 < {
+    0 while dup 20 < do
+}
+```
+
+Now comes the body, this is where we'll call the `fib` function, print the result, and increment the counter. Just like functions, this can be any single expression, here we use a block expression.
+
+```rust
+fn main() {
+    0 while dup 20 < do {
         as [i]        // bind the counter to i
         i fib println // calculate the ith Fibonacci number and print it 
         i 1 +         // push i + 1 back onto the stack. This replaces the counter
@@ -113,7 +121,7 @@ fn main() {
 The last thing we need to do is cleanup the counter, since it's still on the stack, but no longer needed. We'll use another function `drop` to do this, which just consumes and discards the top element of the stack. This is equivalent to `as [_] {}`, but easier to read.
 ```rust
 fn main() {
-    0 while dup 20 < {
+    0 while dup 20 < do {
         as [i]        // bind the counter to i
         i fib println // calculate the ith Fibonacci number and print it 
         i 1 +         // push i + 1 back onto the stack. This replaces the counter
@@ -155,7 +163,7 @@ Since it's impossible to determine when a loop will exit (in general), `Haystack
 For example this will not compile:
 ```rust
 fn main() {
-    while true {
+    while true do {
         1
     }
 }User Defined Types
