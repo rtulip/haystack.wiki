@@ -98,7 +98,7 @@ fn main() {
 }
 ```
 
-The end of the condition is marked with the `do` keyword. This will consume a `bool` from the top of the stack and jump to the end of the `while` loop body, much like the `if` expression.
+The end of the condition is marked with the `do` keyword. This will consume a `bool` from the top of the stack and jump to the end of the `while` loop body if it's `false`, much like the `if` expression.
 
 ```rust
 fn main() {
