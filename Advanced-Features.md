@@ -51,4 +51,5 @@ struct Foo<A B> { ... }
 A type __can__ be pre-declared multiple times if needed, so long as each pre-declaration matches.
 
 ### Known Issues:
-If you define a recursive data structure using type pre-declarations may result in the compiler hanging as it tries to compute the size of type. See the issue [here](https://github.com/rtulip/haystack/issues/153).
+1. Recursive generic data types can't always be resolved, and may cause the compiler to crash.
+2. Blanket implementations aren't checked recursively yet.
