@@ -107,4 +107,4 @@ enum WebEvent {
 ```
 
 ## Next steps
-That's all the ways you have to define your own types! Sometimes you don't want to have to create a structure to group data together. Next we'll look at creating [Tuples](Tuples)
+That's all the ways you have to define your own types! Let's explore how to use enums with the [Match Expression](Match-Expressions).
