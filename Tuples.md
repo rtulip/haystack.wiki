@@ -4,14 +4,14 @@ Tuples are a means to group data together on the stack _without_ having to defin
 You can create a tuple with the `(...)` syntax:
 ```rust
 fn main() {
-    (1 2 3) println // prints `[1 2 3]`
+    (1 2 3) println // prints `(1 2 3)`
 }
 ```
 
 Alternately, you can group the top elements of the stack with a `pack` expression, just like a structure.
 ```rust
 fn main() {
-    1 2 3 #(u64 u64 u64) pack println // prints `[1 2 3]`
+    1 2 3 #(u64 u64 u64) pack println // prints `(1 2 3)`
 }
 ```
 
@@ -25,7 +25,7 @@ Let's look at some examples:
 Elements on the stack before the starting `(` of a Tuple expression __cannot__ be accessed. Because a sub-stack is created this example will not compile, since a `u64` that is on the stack is unknown to the Tuple expression.
 ```rust
 fn main() {
-    1 [drop]
+    1 (drop)
 }
 ```
 
