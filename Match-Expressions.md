@@ -116,5 +116,21 @@ fn Message.handle(Message) match {
 }
 ```
 
+## Nested match
+Because match bodies are also just a single expression, we can nest match expressions pretty easily:
+```
+fn process<T>(T) { ... }
+fn fallback() { ... }
+fn handle_error<E>(E) { ... }
+
+fn example<T E>(Result<Option<T> E>) match {
+    Result::Ok match {
+        Option::Some process
+        Option::None fallback
+    }
+    Result::Err handle_error
+}
+```
+
 ## Next Steps
-Now that we've seen how `match` expressions work, let's have a look at [Generics](Generics)
+Now that we've seen how `match` expressions work, let's have a look at [Tuples](Tuples)
