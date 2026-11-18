@@ -53,7 +53,7 @@ Outputs:
     [Note]: Tried to resolve to both u64 and Str
 ```
 
-Notably, you can also be specific about which types you want to cast to.
+Notably, you can also be specific about which types you want to pack.
 ```rust
 fn main() {
     1 2 #Pair<Str> pack
@@ -63,7 +63,7 @@ fn main() {
 
 And now you'll get an error message just like any concrete `struct`:
 ```
-[test.hay:7:9] Error: Type Error: Invalid inputs for `cast(Pair<Str>)`
+[test.hay:7:9] Error: Type Error: Invalid inputs for `pack`
     [Note]: Expected: [Str, Str]
     [Note]: Found:    [u64, u64]
 ```
@@ -78,11 +78,11 @@ enum Option<T> {
 }
 ```
 
-We can create an `Option` with a `cast`, or with some constructors defined in the same file.
+We can create an `Option` with a `pack`, or with some constructors defined in the same file.
 ```rust
 fn main() {
     12345 #Option::Some pack      println // prints `Some(12345)`
-    []    #Option<u64>::None pack println // prints `None`
+    ()    #Option<u64>::None pack println // prints `None`
 }
 ```
 
