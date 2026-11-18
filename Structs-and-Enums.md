@@ -67,6 +67,32 @@ fn main() {
 }
 ```
 
+## Variants as unique types
+
+You may have noticed that `#Colour::Red` implies that `Colour::Red` is a type, and it is! You can specify that you expect to accept or provide a specific variant if you desire.
+```
+fn Clour.Red() -> [Colour::Red] { #Colour::Red pack }
+
+// Compiler error: Expected `Colour::Blue` but found `Colour::Red` instead.
+fn Clour.Blue() -> [Colour::Blue] { #Colour::Red pack } 
+```
+
+A variant is a subtype of it's parent enum, so it can be generalized into one:
+```
+// We don't _have_ to specify that we're giving a variant.
+fn Colour.Red() -> [Colour] { #Colour::Red pack }
+
+// We can take all variants of Colour as an input to `Colour.take`
+fn Colour.take(Colour) drop
+
+fn main() {
+    #Colour::Red pack 
+    // no conversion required
+    Colour.take
+}
+```
+
+
 ## Data in enums
 Sometimes you want to attach data to different enum states. This can be done by putting `type: Identifier` We'll cover how to `match` 
 ```rust
@@ -80,9 +106,5 @@ enum WebEvent {
 }
 ```
 
-Enum-structs are very powerful, but require a bit more explanation, which we'll do later. , We'll see more about this later.
-
 ## Next steps
 That's all the ways you have to define your own types! Sometimes you don't want to have to create a structure to group data together. Next we'll look at creating [Tuples](Tuples)
-
-
