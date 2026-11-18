@@ -118,7 +118,7 @@ fn Message.handle(Message) match {
 
 ## Nested match
 Because match bodies are also just a single expression, we can nest match expressions pretty easily:
-```
+```rust
 fn process<T>(T) { ... }
 fn fallback() { ... }
 fn handle_error<E>(E) { ... }
