@@ -2,7 +2,7 @@
 `Haystack`'s `enums` are simple algebraic data types. These represent structures which can be in one of a select few states.
 
 ## Syntax
-As seen in the (Structs-and-Enums)[Structs-and-Enums], we can define an enum with attached data like so:
+As seen in the [Structs and Enums](Structs-and-Enums), we can define an enum with attached data like so:
 
 ```rust
 enum Message {
