@@ -19,12 +19,6 @@ fn main() {
 }
 ```
 
-## Limitations
-Currently, the `Haystack` type checker isn't smart enough to type check generic functions __until__ they are monomorphised. So a type checking error like this, wouldn't be caught until the function is called.
-```rust
-fn foo<T>(T: bar) -> [u64] { true }
-```
-
 ## Generic Data Types
 Generics aren't limited to only being used in functions. `Struct`s and `enum structs`s can also be generic.
 
@@ -40,8 +34,8 @@ struct Pair<T> {
 We can then create an instance of our `Pair` like this:
 ```rust
 fn main() {
-    1 2 cast(Pair) 
-    "Hello" "World" cast(Pair) 
+    1 2 #Pair pack 
+    "Hello" "World" #Pair pack
     // ...
 }
 ```
@@ -49,7 +43,7 @@ fn main() {
 The compiler will tell you if it can't determine a consistent type for `T` in our pair if we give it two different types:
 ```rust
 fn main() {
-    1 "Hello" cast(Pair)
+    1 "Hello" #Pair pack drop
 }
 ```
 Outputs:
@@ -62,8 +56,8 @@ Outputs:
 Notably, you can also be specific about which types you want to cast to.
 ```rust
 fn main() {
-    1 2 cast(Pair<Str>)
-    //           ~~~~~ Specify T is Str
+    1 2 #Pair<Str> pack
+    //       ~~~~~ Specify T is Str
 }
 ```
 
@@ -78,29 +72,33 @@ You can also create generic `enum struct` using all the same principals.
 
 For example, the `Option` type is defined in the standard library (`std/option.hay`) like this:
 ```rust
-enum struct Option<T> {
-    []: None
-    T : Some
+enum Option<T> {
+    T: Some
+    None
 }
 ```
 
 We can create an `Option` with a `cast`, or with some constructors defined in the same file.
 ```rust
 fn main() {
-    12345 cast(Option::Some)      println // prints `Some(12345)`
-    []    cast(Option<u64>::None) println // prints `None`
+    12345 #Option::Some pack      println // prints `Some(12345)`
+    []    #Option<u64>::None pack println // prints `None`
 }
 ```
 
-Notice that when we create an `Option::None`, that we need to specify a type for `T`. This is because the `None` variant of the `Option` type has no information about what `T` should be, so the compiler can't tell. Unfortunately, the type system isn't strong enough to resolve types by looking ahead (yet), so we sometimes need to give the compiler a hint. We need to give this hint to the constructors as well, which uses the "turbofish" (`::<T>`) syntax, just like in Rust.
+Notice that when we create an `Option::None`, that we need to specify a type for `T`. This is because the `None` variant of the `Option` type has no information about what `T` should be, so the compiler can't tell. There's a general-purpose helper to provide these annotations in the standard library called `hint`.
 
-```rust
+```
+fn hint<T>(T Type<T>) -> [T] drop
+```
+The hint function takes a type and constrains the top element of the stack to that type. This can be used like this:
+
+```
 fn main() {
-    12345 Option.Some  // No type hints here
-    Option.None::<u64> // Type hint
-    //         ~~~~~~~ This is the "turbofish" syntax 
+    Option.None #Option<u64> hint println
 }
 ```
+
 
 ## Next Steps
 Now that we've seen that we can write generic data structures and functions, let's next look at [Pointers and Mutability](Pointers-and-Mutability).
