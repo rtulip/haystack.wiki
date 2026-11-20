@@ -29,7 +29,7 @@ Here we use the `impl` keyword again followed by the Interface name with the `St
 Interfaces are extremely powerful once you realize what you can do with them. Let's say we want to write a generalized `add` function, which takes any two types which can be added, and produces some output. We can write such an interface like this:
 ```rust
 interface Add<A B> {
-    _: Output
+    type: Output
     fn add(A B) -> [Output]
 }
 ```
