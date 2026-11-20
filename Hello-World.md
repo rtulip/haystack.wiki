@@ -40,14 +40,11 @@ To compile the program run the following command from the `haystack/` directory:
 # `cargo r --release` runs the compiler
 # `-- hello.hay` tells the compiler the path of the file to compile.
 # `-r` tells the compiler to run the program if it compiled.
-cargo r --release -- hello.hay -r
+cargo r --release -- examples/tutorial/01_hello_world.hay
 ```
 
 You should see the following output:
 ```
-[CMD]: nasm -felf64 examples/hello.asm
-[CMD]: ld -o hello examples/hello.o
-[CMD]: ./hello
 Hello World!
 ```
 
