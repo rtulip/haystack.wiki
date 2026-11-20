@@ -65,9 +65,10 @@ fn push_nums_bad() -> [u64 u64 u64] { 1 true 3 }
 ```
 Outputs:
 ```
-[examples/function.hay:15:4] Error: Type Error: Function `push_nums_bad` doesn't produce the correct outputs
-    [Note]: Expected final stack: [u64, u64, u64]
-    [Note]: Function produced:    [u64, bool, u64]
+[examples/tutorial/04_functions.hay:18:4] Error: Incompatible Stacks at end of function
+    [Note]: Expected: [u64 u64 u64]
+    [Note]: Found   : [u64 bool u64]
+    [Note]: Type `u64` is incompatible with `bool`
 ```
 
 ## Next Steps
