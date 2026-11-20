@@ -28,9 +28,6 @@ Before you run this, take a minute to guess what the output will be. Remember, a
 <summary>See the Output</summary>
 
 ```bash
-[CMD]: nasm -felf64 examples/numbers_1.asm
-[CMD]: ld -o numbers examples/numbers_1.o
-[CMD]: ./numbers_1
 5
 4
 3
@@ -63,9 +60,6 @@ Again, take a second to try and figure this out by yourself before just running 
 <summary>See the Output</summary>
 
 ```bash
-[CMD]: nasm -felf64 examples/numbers_2.asm
-[CMD]: ld -o numbers_2 examples/numbers_2.o
-[CMD]: ./numbers_2
 30
 ```
 How'd you do? Let's work through this piece by piece.
