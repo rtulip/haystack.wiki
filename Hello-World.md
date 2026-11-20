@@ -48,7 +48,7 @@ You should see the following output:
 Hello World!
 ```
 
-And with that, you've run your first `Haystack` program. This example (and all others in the tutorial) can be found in the `examples/` folder. You can always refer back to them if something isn't clear.
+And with that, you've run your first `Haystack` program. This example (and all others in the tutorial) can be found in the `examples/tutorial/` folder. You can always refer back to them if something isn't clear.
 
 ## Next Steps
 Next, we'll look at what being a 'stack-based' language means and how the stack works.
