@@ -37,10 +37,10 @@ fn main() {
 
 To compile the program run the following command from the `haystack/` directory: 
 ```bash 
-# `cargo r --release` runs the compiler
-# `-- hello.hay` tells the compiler the path of the file to compile.
-# `-r` tells the compiler to run the program if it compiled.
-cargo r --release -- examples/tutorial/01_hello_world.hay
+# `cargo r` runs the compiler
+# `-- examples/tutorial/01_hello_world.hay` tells the compiler the path of the file to compile.
+# `--run` tells the compiler to run the program if it compiled.
+cargo r --release -- examples/tutorial/01_hello_world.hay --run
 ```
 
 You should see the following output:
