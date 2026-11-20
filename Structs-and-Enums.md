@@ -65,7 +65,7 @@ You can then create an instance of an `enum` with the `pack` syntax again.
 ```rust
 fn main() { 
     // ...
-    #Colour::Red pack drop
+    #Colour::Red pack
 }
 ```
 
@@ -73,24 +73,25 @@ fn main() {
 
 You may have noticed that `#Colour::Red` implies that `Colour::Red` is a type, and it is! You can specify that you expect to accept or provide a specific variant if you desire.
 ```
-fn Clour.Red() -> [Colour::Red] { #Colour::Red pack }
+fn Colour.Red() -> [Colour::Red] { #Colour::Red pack }
+fn Colour.Blue() -> [Colour::Blue] { #Colour::Red pack } 
+```
 
-// Compiler error: Expected `Colour::Blue` but found `Colour::Red` instead.
-fn Clour.Blue() -> [Colour::Blue] { #Colour::Red pack } 
+Variant types are type-checked to ensure they match correctly:
+```
+[examples/tutorial/07_enums.hay:12:4] Error: Incompatible Stacks at end of function
+    [Note]: Expected: [Colour::Blue]
+    [Note]: Found   : [Colour::Red]
+    [Note]: Type `Colour::Blue` is incompatible with `Colour::Red`
 ```
 
 A variant is a subtype of it's parent enum, so it can be generalized into one:
 ```
-// We don't _have_ to specify that we're giving a variant.
-fn Colour.Red() -> [Colour] { #Colour::Red pack }
-
-// We can take all variants of Colour as an input to `Colour.take`
+fn Colour.Green() -> [Colour] { #Colour::Green pack }
 fn Colour.take(Colour) drop
 
 fn main() {
-    #Colour::Red pack 
-    // no conversion required
-    Colour.take
+    #Colour::Red pack Colour.take
 }
 ```
 
@@ -106,6 +107,11 @@ enum WebEvent {
     String: Paste    // Just a `String`
     (u64 u64): Click // Tuple with an x and y coordinate.
 }
+```
+
+Just like with structs, members with data consume the data with the `pack` expression:
+```rust
+fn Webpage.KeyPress(char) -> [WebEvent::KeyPress] { #Webevent::KeyPress pack }
 ```
 
 ## Next steps
