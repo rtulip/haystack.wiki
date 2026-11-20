@@ -4,8 +4,8 @@ Similar to `c`, `Haystack` is not an object oriented language, but it lets you g
 You can define a structure at the top level of a program, like so:
 ```rust
 struct Pair {
-    u64: first
-    u64: second
+    u64: left
+    u64: right
 }
 ```
 
@@ -14,39 +14,41 @@ Just like in function signatures, the type comes before the identifier. Unlike i
 ### Creating and Using Structs
 The `pack` takes in a type's members as well as a type witness and constructs the type. `#T` will push the a type witness `T` onto the stack. So to construct a `Pair` we can do this:
 ```rust
-fn main() {
-    1 2 #Pair pack as [pair]
+fn Pair.new(u64: left u64: right) -> [Pair] {
+    left right #Pair pack
 }
 ```
 
 Struct members can be accessed using the `::` like so:
 ```rust
-fn main() {
-    1 2 #Pair pack as [pair]
-    pair::first  println
-    pair::second println
-}
+fn Pair.left(Pair: p) -> [u64] p::left
+fn Pair.right(Pair: p) -> [u64] p::right
 ```
 
 __Note:__ There's nothing special about the `Pair.XXX` format here. This format just makes it clear that these functions are called on a `Pair`.
 
-Now that we have those functions, we can re-write the `main` function to use them:
+We can also use the `unpack` expression to destructure the `Pair` into it's constituent parts:
+```rust
+fn Pair.split(Pair) -> [u64 u64] unpack
+``` 
+
+Now that we have those functions, we can use them like so:
 ```rust
 fn main() {
     1 2 Pair.new as [pair]
-    "first:  " print pair Pair.first println
-    "second: " print pair Pair.second println
+    "left:  " print pair Pair.left println
+    "right: " print pair Pair.right println
     pair Pair.split
-    "second: " print println
-    "first:  " print println
+    "right: " print println
+    "left:  " print println
 }
 ```
 Which now compiles and outputs:
 ```
-first:  1
-second: 2
-second: 2
-first:  1
+left:  1
+right: 2
+right: 2
+left:  1
 ```
 
 ## Enumerations
