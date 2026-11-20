@@ -26,8 +26,8 @@ For example, you can create a data structure which is a pair of _any_ type.
 
 ```rust
 struct Pair<T> {
-    pub T: first
-    pub T: second
+    T: first
+    T: second
 }
 ```
 
@@ -48,9 +48,10 @@ fn main() {
 ```
 Outputs:
 ```
-[test.hay:7:15] Error: Type Error: Conflict in type resolution
-    [Note]: Failed to resolve generic type T
-    [Note]: Tried to resolve to both u64 and Str
+[examples/tutorial/10_generics.hay:9:21] Error: Incorrect Arguments when calling `pack`
+    [Note]: Expected: [Str Str]
+    [Note]: Found   : [u64 Str]
+    [Note]: Type `Str` is incompatible with `u64`
 ```
 
 Notably, you can also be specific about which types you want to pack.
@@ -63,12 +64,13 @@ fn main() {
 
 And now you'll get an error message just like any concrete `struct`:
 ```
-[test.hay:7:9] Error: Type Error: Invalid inputs for `pack`
-    [Note]: Expected: [Str, Str]
-    [Note]: Found:    [u64, u64]
+[examples/tutorial/10_generics.hay:9:21] Error: Incorrect Arguments when calling `pack`
+    [Note]: Expected: [Str Str]
+    [Note]: Found   : [u64 u64]
+    [Note]: Type `Str` is incompatible with `u64`
 ```
 
-You can also create generic `enum struct` using all the same principals.
+You can also create generic `enum` using all the same principals.
 
 For example, the `Option` type is defined in the standard library (`std/option.hay`) like this:
 ```rust
@@ -81,8 +83,8 @@ enum Option<T> {
 We can create an `Option` with a `pack`, or with some constructors defined in the same file.
 ```rust
 fn main() {
-    12345 #Option::Some pack      println // prints `Some(12345)`
-    ()    #Option<u64>::None pack println // prints `None`
+    12345 #Option::Some pack println // prints `Some(12345)`
+    #Option<u64>::None  pack println // prints `None`
 }
 ```
 
