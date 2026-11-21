@@ -12,4 +12,4 @@
 10. [Generics](Generics)
 11. [Pointers and Mutability](Pointers-and-Mutability)
 12. [Interfaces](Interfaces)
-13. [Advanced Features](Advanced-Features)
+13. [Structure](Structure)
