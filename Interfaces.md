@@ -38,50 +38,43 @@ Because the output from our `add` function, could be type `A`,`B`, or something 
 
 Let's implement the `Add` interface for a few types
 ```rust
-impl Add<u64 u64> {
-    u64: Output
-    fn add(u64 u64) -> [u64] { + }
-}
-// u8 is a unsigned byte.
-impl Add<u8 u64> {
-    u64: Output
-    fn add(u8: left u64: right) -> [u64] { left cast(u64) right + }
-}
-impl Add<u64 u8> {
-    u64: Output 
-    fn add(u64 u8) -> [u64] { cast(u64) + }
+impl Add<(u64 u64) (u64 u64)> {
+    (u64 u64): Output
+    fn add((u64 u64): left (u64 u64): right) -> [(u64 u64)] {
+        (
+            left::0 right::0 +
+            left::1 right::1 +
+        )
+    }
 }
 ```
 
 Then lets add some things together!
 ```rust
 fn main() {
-    1   2   add prinln
-    1u8 2   add println
-    1   2u8 add println
+    (2 3) (4 5) + println // prints `(6 8)`
 }
 ```
 
 ## Requirements
 You can use interfaces to define requirements. For example:
 ```rust
-fn will_print<T>(T)
-requires: [Print<T>] { ... }
+fn can_print<T>(T) requires [Print<T>] { ... }
 ```
 
 In this case, it will only accept a type `T` as input, if `Print<T>` is implemented for the monomorphized type `T`.
 ```rust
 struct Foo { u64: bar}
 fn main() {
-   12345 will_print       // this is ok
-   1 cast(Foo) will_print // err Print<Foo> is not implemented
+   12345 can_print       // this is ok
+   1 #Foo pack can_print // err Print<Foo> is not implemented
 }
 ```
 
-Similarly, you can put requirements on generic structs:
+Similarly, you can put requirements on generic structs and enums:
 ```rust
 struct Bar<T> 
-requires: [Add<T T>] { ... }
+requires [Add<T T>] { ... }
 ```
 
 ## Blanket implementations
