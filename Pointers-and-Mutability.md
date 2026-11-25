@@ -77,7 +77,7 @@ fn main() {
 ```
 
 ## Pointers in Signatures
-Functions can use both mutable and immutable pointers in their signatures with the `*T` and `&T` syntax respectively. For example:
+Functions can use both mutable and immutable pointers in their signatures with the `&mut.T` and `&T` syntax respectively. For example:
 ```rust
 fn takes_mutable_ptr(&mut.u64) { ... }
 fn takes_immutable_ptr(&u64) { ... }
