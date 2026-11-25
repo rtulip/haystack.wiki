@@ -19,10 +19,10 @@ fn Pair.new(u64: left u64: right) -> [Pair] {
 }
 ```
 
-Struct members can be accessed using the `::` like so:
+Struct members can be accessed using `->` like so:
 ```rust
-fn Pair.left(Pair: p) -> [u64] p::left
-fn Pair.right(Pair: p) -> [u64] p::right
+fn Pair.left(Pair: p) -> [u64] p->left
+fn Pair.right(Pair: p) -> [u64] p->right
 ```
 
 __Note:__ There's nothing special about the `Pair.XXX` format here. This format just makes it clear that these functions are called on a `Pair`.
