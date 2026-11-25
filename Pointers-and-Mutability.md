@@ -16,9 +16,9 @@ The `&char` type, is an _immutable_ pointer to a character, which can be read fr
 ```rust
 fn main() {
     "Hello World" as [s]
-    0 while dup s::len < do {
+    0 while dup s->len < do {
         as [i]
-        s::data i + |> println
+        s->data i + |> println
         i 1 +
     } 
     drop
@@ -53,9 +53,9 @@ We can then define an `Array.memset` function like so:
 ```rust
 fn Array.memset<T>(T: value Array<T>: range) {
     
-    0 while dup range::len < do {
+    0 while dup range->len < do {
         as [i] 
-        value (range::data i +) |<
+        value (range->data i +) |<
         i 1 + 
     } drop
 
